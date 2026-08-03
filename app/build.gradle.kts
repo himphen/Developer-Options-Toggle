@@ -24,12 +24,12 @@ plugins {
 
 android {
     namespace = "com.himphen.playground.developeroptionstoggle"
-    compileSdk = 37
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.himphen.playground.developeroptionstoggle"
         minSdk = 29
-        targetSdk = 37
+        targetSdk = 36
         versionCode = requestedVersionCode ?: 1
         versionName = requestedVersionName ?: "1.0.0"
 
