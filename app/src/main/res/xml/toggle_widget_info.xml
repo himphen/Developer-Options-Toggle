@@ -5,7 +5,7 @@
     android:targetCellWidth="1"
     android:targetCellHeight="1"
     android:updatePeriodMillis="86400000"
-    android:description="@string/toggle_widget_description"
+    android:description="@string/widget_toggle_description"
     android:initialLayout="@layout/glance_default_loading_layout"
     android:previewImage="@mipmap/ic_launcher"
     android:resizeMode="none"

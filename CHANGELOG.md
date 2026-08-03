@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.4.0] - 2026-08-04
+
+### Added
+- GitHub Actions CI and tag-based signed APK release workflows.
+- Visible UI error handling for permission, read, write, and system-settings failures.
+- A fixed dark Material 3 interface with redesigned setting cards and widgets.
+
+### Changed
+- Renamed the application ID and Kotlin package to `com.himphen.playground.developeroptionstoggle`.
+- Reworked the README and added the MIT license.
+- Removed operational Logcat logging and validated the result of secure-setting writes.
+
 ## [1.3.0] - 2025-06-25
 
 ### Added
