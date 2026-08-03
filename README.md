@@ -4,6 +4,8 @@ Developer Options Toggle is a small Android utility for developers and power use
 
 The app is intended for devices that you own or administer. It is a development utility, not a way to bypass application security checks. Review the security impact of enabling debugging features before using them on a daily-use device.
 
+<img src="Screenshot-01.png" width="200" alt="Screenshot 1">
+
 ## Features
 
 - Toggle Developer options from a focused Material 3 interface.
