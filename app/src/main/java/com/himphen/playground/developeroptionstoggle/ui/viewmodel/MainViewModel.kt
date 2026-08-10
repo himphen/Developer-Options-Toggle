@@ -45,7 +45,7 @@ class MainViewModel @JvmOverloads constructor(
     private val permissionChecker: () -> Boolean = {
         ContextCompat.checkSelfPermission(
             application,
-            Manifest.permission.WRITE_SECURE_SETTINGS
+            Manifest.permission.WRITE_SECURE_SETTINGS   
         ) == PackageManager.PERMISSION_GRANTED
     }
 ) : AndroidViewModel(application) {

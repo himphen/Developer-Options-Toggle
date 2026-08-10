@@ -1,10 +1,12 @@
 # Developer Options Toggle
 
+<img src="assets/playstore-icon.png" width="100" height="100" alt="App Icon">
+
 Developer Options Toggle is a small Android utility for developers and power users who need quick access to Android's developer settings. It can display and toggle Developer options, USB debugging, and Wi-Fi debugging without repeatedly navigating through the system Settings app.
 
 The app is intended for devices that you own or administer. It is a development utility, not a way to bypass application security checks. Review the security impact of enabling debugging features before using them on a daily-use device.
 
-<img src="Screenshot-01.png" width="200" alt="Screenshot 1">
+<img src="assets/Screenshot1.png" width="200" alt="Screenshot 1">
 
 ## Features
 
@@ -33,7 +35,7 @@ The app writes Android global settings directly on the device. It does not commu
 - Android 10 / API 29 or newer.
 - A computer with [Android Debug Bridge (ADB)](https://developer.android.com/tools/adb) installed.
 - USB debugging enabled while completing the initial setup.
-- JDK 17 and Android SDK Platform 36 for local development.
+- JDK 17 and Android SDK Platform 37 for local development.
 - Android Studio or a shell environment that can run the included Gradle Wrapper.
 
 `WRITE_SECURE_SETTINGS` is a protected Android permission. A normal in-app permission dialog cannot grant it; the one-time ADB command below is required.

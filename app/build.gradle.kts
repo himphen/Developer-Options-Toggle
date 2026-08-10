@@ -1,5 +1,36 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
+private val VERSION_NAME_PREFIX = "Hong Kong Style French Toast"
+private val DEFAULT_RELEASE_VERSION = "1.0.0"
+private val DEFAULT_VERSION_CODE = 1
+private val releaseVersionPattern = Regex("""\d+\.\d+\.\d+""")
+
+private fun parseReleaseVersion(rawVersion: String?): String {
+    val version = rawVersion
+        ?.trim()
+        ?.takeUnless { it.isEmpty() }
+        ?.removePrefix("v")
+        ?: DEFAULT_RELEASE_VERSION
+
+    require(releaseVersionPattern.matches(version)) {
+        "ANDROID_VERSION_NAME must use MAJOR.MINOR.PATCH format (received: '$rawVersion')."
+    }
+    return version
+}
+
+private fun parseVersionCode(rawVersionCode: String?): Int {
+    val value = rawVersionCode
+        ?.trim()
+        ?.takeUnless { it.isEmpty() }
+        ?: return DEFAULT_VERSION_CODE
+    val versionCode = value.toIntOrNull()
+
+    require(versionCode != null && versionCode > 0) {
+        "ANDROID_VERSION_CODE must be a positive integer (received: '$rawVersionCode')."
+    }
+    return versionCode
+}
+
 val releaseKeystorePath = providers.gradleProperty("releaseKeystorePath").orNull
     ?: providers.environmentVariable("RELEASE_KEYSTORE_PATH").orNull
 val releaseStorePassword = providers.gradleProperty("releaseStorePassword").orNull
@@ -14,8 +45,12 @@ val releaseSigningReady = listOf(
     releaseKeyAlias,
     releaseKeyPassword
 ).all { !it.isNullOrBlank() }
-val requestedVersionCode = providers.gradleProperty("versionCode").orNull?.toIntOrNull()
-val requestedVersionName = providers.gradleProperty("versionName").orNull
+val releaseVersion = parseReleaseVersion(
+    providers.environmentVariable("ANDROID_VERSION_NAME").orNull
+)
+val releaseVersionCode = parseVersionCode(
+    providers.environmentVariable("ANDROID_VERSION_CODE").orNull
+)
 
 plugins {
     alias(libs.plugins.android.application)
@@ -24,14 +59,14 @@ plugins {
 
 android {
     namespace = "com.himphen.playground.developeroptionstoggle"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.himphen.playground.developeroptionstoggle"
         minSdk = 29
-        targetSdk = 36
-        versionCode = requestedVersionCode ?: 1
-        versionName = requestedVersionName ?: "1.0.0"
+        targetSdk = 37
+        versionCode = releaseVersionCode
+        versionName = "$VERSION_NAME_PREFIX $releaseVersion"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -78,6 +113,12 @@ android {
     }
 }
 
+tasks.register("printVersionName") {
+    doLast {
+        println(android.defaultConfig.versionName)
+    }
+}
+
 kotlin {
     compilerOptions {
         jvmTarget = JvmTarget.JVM_17
@@ -102,6 +143,7 @@ dependencies {
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
+    androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.ui.test.junit4)
